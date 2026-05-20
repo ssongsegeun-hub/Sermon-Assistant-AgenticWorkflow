@@ -63,6 +63,7 @@ AgenticWorkflow/
 │   ├── hooks/scripts/               ← Hook + 검증 스크립트
 │   │   ├── context_guard.py         (통합 디스패처)
 │   │   ├── _context_lib.py          (공유 라이브러리 — 파싱·생성·검증·압축)
+│   │   ├── _sermon_lib.py           (설교 워크플로우 공유 라이브러리 — GRA·번역·검증·P1 Master 함수)
 │   │   ├── save_context.py          (SessionEnd/PreCompact 저장)
 │   │   ├── restore_context.py       (SessionStart 복원 + RLM)
 │   │   ├── update_work_log.py       (PostToolUse 9개 도구 추적)
@@ -85,9 +86,11 @@ AgenticWorkflow/
 │   │   ├── output_secret_filter.py  (시크릿 탐지, 3-tier 추출, 25+ 패턴, 2-패스 스캔, 131 테스트)
 │   │   ├── security_sensitive_file_guard.py (보안 민감 파일 경고, 12 패턴)
 │   │   ├── query_workflow.py        (워크플로우 관측성 — dashboard/weakest/retry/blocked, P1: SOT 스키마 검증 + context-aware pACS 추출)
+│   │   ├── validate_grounded_claim.py (PostToolUse — GroundedClaim 형식 검증, research-package/ 한정, exit 0)
 │   │   ├── _test_secret_filter.py   (output_secret_filter 테스트 — 44개)
 │   │   ├── _test_sensitive_file_guard.py (security_sensitive_file_guard 테스트 — 44개)
-│   │   └── _test_block_destructive.py (block_destructive_commands 테스트 — 43개)
+│   │   ├── _test_block_destructive.py (block_destructive_commands 테스트 — 43개)
+│   │   └── _test_sermon_lib.py      (_sermon_lib.py 테스트 — 222개)
 │   ├── context-snapshots/           ← 런타임 (gitignored)
 │   └── skills/
 │       ├── sermon-orchestrator/     (설교 오케스트레이터 — Phase 0→1→2→3 전체 흐름)
@@ -114,6 +117,7 @@ AgenticWorkflow/
 | PostToolUse (9개 도구) | `update_work_log.py` | 작업 로그 누적 |
 | PostToolUse (Bash\|Read) | `output_secret_filter.py` | 시크릿 탐지 (3-tier 추출, 25+ 패턴, 2-패스 스캔) |
 | PostToolUse (Edit\|Write) | `security_sensitive_file_guard.py` | 보안 민감 파일 수정 경고 |
+| PostToolUse (Edit\|Write) | `validate_grounded_claim.py` | research-package/ 파일 GroundedClaim 형식 검증 (경고만, exit 0) |
 | Stop | `generate_context_summary.py` | 증분 스냅샷 + Knowledge Archive + 안전망 |
 | PreCompact | `save_context.py` | 압축 전 스냅샷 저장 |
 | SessionEnd | `save_context.py` | `/clear` 시 전체 스냅샷 저장 |
